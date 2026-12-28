@@ -11,7 +11,7 @@ diff --git a/swig/python/CMakeLists.txt b/swig/python/CMakeLists.txt
 index 90b3f00c6..ce1eba420 100644
 --- a/swig/python/CMakeLists.txt
 +++ b/swig/python/CMakeLists.txt
-@@ -27,8 +27,23 @@ if(APPLE)
+@@ -27,8 +27,27 @@ if(APPLE)
    endif()
  endif()
  
@@ -30,7 +30,11 @@ index 90b3f00c6..ce1eba420 100644
 +# python3-config script.
 +set(_CMAKE_CROSSCOMPILING ${CMAKE_CROSSCOMPILING})
 +set(CMAKE_CROSSCOMPILING 0)
-+find_package(Python COMPONENTS Interpreter Development REQUIRED)
++if(WIN32)
++  find_package(Python COMPONENTS Interpreter Development REQUIRED)
++else()
++  find_package(Python COMPONENTS Interpreter Development.Module REQUIRED)
++endif()
 +set(CMAKE_CROSSCOMPILING ${_CMAKE_CROSSCOMPILING})
  set(PYTHON_VERSION_MAJOR 3)
  
